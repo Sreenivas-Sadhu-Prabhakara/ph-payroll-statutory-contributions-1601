@@ -1,0 +1,6 @@
+{
+  "name": "ph-payroll-statutory-contributions-1601",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>PH payroll contributions + 1601-C calculator · Open MSME</title>
+  <meta name="description" content="Enter each employee's salary and status to get SSS, PhilHealth and Pag-IBIG shares for employee and employer, the withholding tax on compensation for each cutoff, and a month-end worksheet for BIR Form 1601-C. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="PH payroll contributions + 1601-C calculator · Open MSME">
+  <meta property="og:description" content="SSS, PhilHealth, Pag-IBIG and withholding tax per cutoff, with a month-end 1601-C worksheet. Every rate is visible and editable.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">ph payroll</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tax &amp; payroll · Philippines</div>
+        <h1>Payroll contributions and 1601-C withholding, per cutoff</h1>
+        <p class="lede">Enter each employee's salary and status. Get the SSS, PhilHealth and Pag-IBIG shares for employee and employer, the withholding tax for this cutoff, the net pay, and a month-end worksheet for BIR Form 1601-C.</p>
+        <div class="who">
+          <span class="pill">Small employers running payroll by hand</span>
+          <span class="pill reg">SSS · PhilHealth · Pag-IBIG · BIR 1601-C</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note">The built-in rates are the SSS schedule in force from January 2025, the PhilHealth 5% premium, the Pag-IBIG ₱10,000 maximum in force from February 2024 and the BIR withholding table effective 1 January 2023. Agencies change these: <strong>check current rules</strong> and edit any figure under <a href="#rates-card">Rates and tables</a> before you rely on a result.</div>
+
+      <section class="card block" aria-labelledby="run-h">
+        <h2 id="run-h">1. Payroll run</h2>
+        <div class="row3">
+          <div class="field">
+            <label for="month">Payroll month <span class="hint">label for print and CSV</span></label>
+            <input type="text" id="month" maxlength="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="freq">How often you pay</label>
+            <select id="freq"></select>
+          </div>
+          <div class="field">
+            <label for="timing">Deduct contributions</label>
+            <select id="timing">
+              <option value="split">Spread evenly over the paydays</option>
+              <option value="first">All on the first payday</option>
+              <option value="last">All on the last payday</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label id="cutoff-l">Cutoff you are paying now</label>
+          <div class="seg" id="cutoffs" role="group" aria-labelledby="cutoff-l"></div>
+        </div>
+      </section>
+
+      <section class="card block" aria-labelledby="emps-h">
+        <h2 id="emps-h">2. Employees</h2>
+        <p class="fine">Monthly salary sets the contributions. The pay boxes below it are for <strong id="cutoff-name">this cutoff</strong> only; leave basic pay blank to use the automatic share of the monthly salary.</p>
+        <div id="emps"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="add" type="button">Add employee</button>
+          <button class="btn ghost" id="example" type="button">Load example staff</button>
+        </div>
+        <p class="fine" id="msg" role="status"></p>
+      </section>
+
+      <section class="card block" aria-labelledby="reg-h">
+        <h2 id="reg-h">3. Payslip figures — <span id="reg-title">this cutoff</span></h2>
+        <div class="errors" id="paused" hidden>Results are paused: fix the entries listed under Rates and tables.</div>
+        <div class="result-primary">
+          <div class="k">Net pay to release this cutoff</div>
+          <div class="v" id="net-main">—</div>
+          <div class="sub" id="net-sub">—</div>
+        </div>
+        <div class="tablewrap" tabindex="0" role="region" aria-labelledby="reg-h">
+          <table class="breakdown wide" id="register">
+            <thead><tr><th>Employee</th><th class="num">Gross pay</th><th class="num">SSS</th><th class="num">PhilHealth</th><th class="num">Pag-IBIG</th><th class="num">Taxable pay</th><th class="num">Withholding tax</th><th class="num">Net pay</th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="csv" type="button">Download this cutoff as CSV</button>
+          <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+        </div>
+      </section>
+
+      <section class="card block" aria-labelledby="mon-h">
+        <h2 id="mon-h">4. Month-end — contributions to remit</h2>
+        <p class="fine">Whole-month amounts for each employee, whichever cutoff is selected above.</p>
+        <div class="tablewrap" tabindex="0" role="region" aria-labelledby="mon-h">
+          <table class="breakdown wide" id="monthly">
+            <thead><tr><th>Employee</th><th class="num">SSS salary credit</th><th class="num">SSS employee</th><th class="num">SSS employer</th><th class="num">EC employer</th><th class="num">PhilHealth employee</th><th class="num">PhilHealth employer</th><th class="num">Pag-IBIG employee</th><th class="num">Pag-IBIG employer</th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <h3 class="sub3">Totals by agency</h3>
+        <table class="breakdown" id="remit"><tbody></tbody></table>
+      </section>
+
+      <section class="card block" aria-labelledby="form-h">
+        <h2 id="form-h">5. Month-end — worksheet for BIR Form 1601-C</h2>
+        <p class="fine">Sums every cutoff of the month. The lines follow the wording of the form's compensation computation; match them to the item numbers on the form version you file. Fill in pay for every cutoff before you copy these figures.</p>
+        <table class="breakdown" id="form"><tbody></tbody></table>
+        <div class="btnrow">
+          <button class="btn ghost" id="newmonth" type="button">Start a new month (keep staff, clear pay entries)</button>
+          <button class="btn ghost danger" id="clear" type="button">Clear everything</button>
+        </div>
+      </section>
+
+      <section class="card block" id="rates-card" aria-labelledby="rates-h">
+        <h2 id="rates-h">Rates and tables <span class="hint">check current rules</span></h2>
+        <p class="fine">Every figure the calculator uses is here. Change one and all results update. They are saved in this browser only.</p>
+        <div class="errors" id="rates-err" hidden></div>
+        <details class="ratebox">
+          <summary>SSS, PhilHealth and Pag-IBIG rates</summary>
+          <div id="rates"></div>
+        </details>
+        <details class="ratebox">
+          <summary>Withholding tax table — <span id="wtax-name"></span></summary>
+          <p class="fine">Shown for the pay frequency chosen above. Compensation at or below the first row's "over" amount is not taxed.</p>
+          <div class="tablewrap">
+            <table class="breakdown edit" id="wtax">
+              <thead><tr><th>Taxable pay over ₱</th><th>Tax on that amount ₱</th><th>Plus % of the excess</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="btnrow">
+          <button class="btn ghost" id="rates-reset" type="button">Reset rates to the built-in figures</button>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>Contributions are monthly.</strong> Each fund is worked out once on the employee's monthly salary, then deducted on the paydays you choose: spread evenly, all on the first, or all on the last.</p>
+        <ul>
+          <li><strong>SSS.</strong> The salary is rounded to the nearest ₱500 to get the monthly salary credit (MSC), held between ₱5,000 and ₱35,000. The contribution is 15% of the MSC: 10% from the employer and 5% from the employee. The part of the MSC above ₱20,000 goes to the Mandatory Provident Fund (MPF) at the same rates. The employer also pays the Employees' Compensation (EC) contribution: ₱10, or ₱30 once the MSC reaches ₱15,000.</li>
+          <li><strong>PhilHealth.</strong> 5% of the monthly basic salary, with the salary counted as at least ₱10,000 and at most ₱100,000, shared equally. If the premium has an odd centavo, the employer carries it.</li>
+          <li><strong>Pag-IBIG.</strong> The employee pays 2% (1% if monthly compensation is ₱1,500 or less) and the employer 2%, on compensation up to ₱10,000.</li>
+        </ul>
+        <p><strong>Withholding tax is per cutoff.</strong> Taxable pay for the cutoff is basic pay plus overtime and other taxable pay, less the employee contributions deducted on that payday. The tax comes from the BIR withholding table for your pay period: monthly, semi-monthly or weekly. Entries you put under 13th month and other benefits or de minimis are treated as non-taxable.</p>
+        <p><strong>Minimum wage earners.</strong> Tick the box and the employee's basic pay and overtime, holiday, night-differential and hazard pay are exempt. Only what you enter under other taxable pay, such as a commission, is taxed.</p>
+
+        <h2>Worked example</h2>
+        <p>An employee earns ₱30,000 a month and is paid twice a month, with contributions spread evenly.</p>
+        <table class="breakdown">
+          <tbody>
+            <tr><td>SSS: MSC ₱30,000 × 5%</td><td class="num">₱1,500.00</td></tr>
+            <tr><td>PhilHealth: ₱30,000 × 5% ÷ 2</td><td class="num">₱750.00</td></tr>
+            <tr><td>Pag-IBIG: ₱10,000 × 2%</td><td class="num">₱200.00</td></tr>
+            <tr class="sub"><td>Employee contributions for the month</td><td class="num">₱2,450.00</td></tr>
+            <tr><td>Basic pay this cutoff: ₱30,000 ÷ 2</td><td class="num">₱15,000.00</td></tr>
+            <tr><td>Less half the contributions</td><td class="num">₱1,225.00</td></tr>
+            <tr class="sub"><td>Taxable pay this cutoff</td><td class="num">₱13,775.00</td></tr>
+            <tr><td>Withholding: 15% of the excess over ₱10,417</td><td class="num">₱503.70</td></tr>
+            <tr class="total"><td>Net pay this cutoff</td><td class="num">₱13,271.30</td></tr>
+          </tbody>
+        </table>
+        <p>The employer's own share for the month is ₱3,980: SSS ₱3,000, EC ₱30, PhilHealth ₱750 and Pag-IBIG ₱200.</p>
+
+        <h2>The rules behind it</h2>
+        <ul>
+          <li>Republic Act No. 11199 (Social Security Act of 2018) and the SSS contribution schedule in force from January 2025.</li>
+          <li>Republic Act No. 11223 (Universal Health Care Act) for the PhilHealth premium rate, floor and ceiling.</li>
+          <li>Republic Act No. 9679 (Home Development Mutual Fund Law of 2009) for Pag-IBIG contributions.</li>
+          <li>Republic Act No. 10963 (TRAIN Law) and Revenue Regulations No. 11-2018 for the withholding tax table effective 1 January 2023.</li>
+          <li>BIR Form No. 1601-C, the Monthly Remittance Return of Income Taxes Withheld on Compensation.</li>
+        </ul>
+
+        <details class="assumptions">
+          <summary>What this tool does not do</summary>
+          <p>It uses one monthly salary figure as the basis for all three funds. If an employee's actual monthly compensation (with regular overtime or allowances) falls in a different SSS bracket, enter that figure as the monthly salary.</p>
+          <p>It does not do the year-end annualised tax computation, track the ₱90,000 ceiling on 13th month pay and other benefits, check de minimis limits, or decide who is a minimum wage earner. You enter the non-taxable amounts; the tool takes your word for them.</p>
+          <p>It covers private-sector employees only. It does not handle household workers, self-employed or voluntary members, overseas workers, GSIS, union dues, loans, or optional higher Pag-IBIG savings.</p>
+          <p>The "not subject to withholding" line is the taxable pay of non-minimum-wage employees on whom the table withheld nothing all month. Confirm it against each employee's expected pay for the year.</p>
+          <p>It does not file anything, track deadlines, or compute penalties. Daily-paid payroll has its own BIR table, which is not included.</p>
+          <p>Nothing leaves your device. Staff names and pay are stored in this browser's local storage; clearing site data removes them.</p>
+        </details>
+
+        <div class="note">A working aid for payroll, not tax or legal advice. Check the current SSS, PhilHealth, Pag-IBIG and BIR issuances, and your accountant, before remitting.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/payroll.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

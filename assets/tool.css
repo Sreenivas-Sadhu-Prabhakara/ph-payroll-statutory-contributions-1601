@@ -1,0 +1,42 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.row5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; align-items:end; }
+.rowemp { display:grid; grid-template-columns:2fr 1fr 1.3fr auto; gap:12px; align-items:end; }
+@media (max-width:860px){ .row5 { grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .row3, .rowemp { grid-template-columns:1fr; } }
+.block { margin:22px 0; }
+.fine { font-size:.82rem; color:var(--ink-3); margin:4px 0 12px; }
+.fine.bad { color:var(--bad); }
+.sub3 { font-size:.95rem; margin:20px 0 6px; }
+.tablewrap { overflow-x:auto; }
+.tablewrap:focus-visible { outline:2px solid var(--tool); outline-offset:2px; }
+.breakdown.wide { min-width:720px; }
+.breakdown.wide th { font-size:.76rem; color:var(--ink-2); vertical-align:bottom; }
+.breakdown tfoot td { font-weight:700; border-top:2px solid var(--line-2); border-bottom:none; }
+.breakdown td.num { white-space:nowrap; }
+
+fieldset.emp { border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px 2px; margin:0 0 14px; min-width:0; }
+fieldset.emp legend { font-size:.8rem; font-weight:700; color:var(--ink-2); padding:0 6px; }
+.emp .field > label { min-height:2.4em; display:flex; align-items:flex-end; }
+.check { display:flex; gap:8px; align-items:center; font-size:.88rem; color:var(--ink-2); cursor:pointer; min-height:44px; margin-bottom:14px; }
+.check input { width:18px; height:18px; accent-color:var(--tool); }
+.rowemp .btn { margin-bottom:14px; }
+.btn.danger { color:var(--bad); }
+input[aria-invalid=true] { border-color:var(--bad); outline-color:var(--bad); }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:0 0 14px; }
+.errors ul { margin:0; padding-left:18px; }
+.ratebox { border-top:1px solid var(--line); padding:12px 0; }
+.ratebox summary { cursor:pointer; font-weight:600; color:var(--ink-2); }
+.ratebox h3 { font-size:.9rem; margin:16px 0 8px; }
+.rategrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:0 12px; }
+.rategrid .field > label { min-height:2.4em; display:flex; align-items:flex-end; }
+table.edit td { padding:6px 4px; }
+table.edit input { min-width:110px; padding:8px 10px; font-size:.9rem; }
+h2 .hint { font-size:.75rem; font-weight:500; color:var(--tool-text); margin-left:6px; }
+
+@media print {
+  #add, #example, .emp .btn, #rates-card, .note { display:none; }
+  .tablewrap { overflow:visible; }
+  .breakdown.wide { min-width:0; font-size:.75rem; }
+}
