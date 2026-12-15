@@ -69,9 +69,8 @@
     { key: "hdmfCap", kind: "money", group: "Pag-IBIG", label: "Maximum monthly compensation counted" }
   ];
 
-  // Built-in defaults: SSS schedule in force from January 2025; PhilHealth 5% with the
-  // P10,000 floor / P100,000 ceiling; Pag-IBIG P10,000 maximum in force from February 2024;
-  // BIR revised withholding tax table effective 1 January 2023.
+  // Built-in defaults. Every figure below was read off the issuance named in SOURCES (further
+  // down) on the date recorded there; nothing here is from memory. Edit any of them in the page.
   // Withholding rows are [compensation over, tax on the lower limit, % of the excess];
   // compensation at or below the first row's "over" is not taxed.
   var DEFAULT_PARAM_TEXT = {
@@ -83,6 +82,42 @@
       monthly: [["20833", "0", "15"], ["33333", "1875", "20"], ["66667", "8541.80", "25"], ["166667", "33541.80", "30"], ["666667", "183541.80", "35"]],
       semimonthly: [["10417", "0", "15"], ["16667", "937.50", "20"], ["33333", "4270.70", "25"], ["83333", "16770.70", "30"], ["333333", "91770.70", "35"]],
       weekly: [["4808", "0", "15"], ["7692", "432.60", "20"], ["15385", "1971.20", "25"], ["38462", "7740.45", "30"], ["153846", "42355.65", "35"]]
+    }
+  };
+
+  // Where each built-in figure comes from. One entry per parameter group above.
+  // `rule` names the issuance the figures were read off, `effective` is the date it took effect,
+  // `checked` records what was confirmed and when, and `verified: false` marks a group whose
+  // figures are attributable but whose CURRENCY could not be confirmed. The page shows all of
+  // this next to the inputs: an unverified figure is flagged in the UI, not only in the README.
+  var SOURCES = {
+    SSS: {
+      rule: "SSS Circular No. 2024-006, \"Schedule of SSS Contributions Effective January 2025\" for business employers and employees, signed 19 December 2024 under RA 11199 and Social Security Commission Resolution No. 560-s.2024",
+      effective: "January 2025",
+      verified: true,
+      checked: "Read off the circular published on sss.gov.ph on 15 December 2026, and still the only schedule listed there: the 15% rate, the P5,000-P35,000 salary credit, the P20,000 regular-SS ceiling and the P10/P30 EC step all come from it. No 2025 or 2026 circular replaces it.",
+      link: "https://www.sss.gov.ph/sss-contribution-table/"
+    },
+    PhilHealth: {
+      rule: "PhilHealth Advisory No. 2025-0002, issued under Section 10 of RA 11223 and PhilHealth Circular No. 2020-0005, and confirmed by PhilHealth Advisory No. 2026-0042 of 21 July 2026",
+      effective: "January 2025, carried into 2026",
+      verified: true,
+      checked: "Both advisories read on 15 December 2026: 5.0% of monthly basic salary, floor P10,000 (premium P500), ceiling P100,000 (premium P5,000), split equally. PhilHealth issued no new premium advisory for 2026. Its own employers page still serves a 2019/2020 table at 3.00%; that table is out of date, this one is not.",
+      link: "https://www.philhealth.gov.ph/advisories/2025/PA2025-0002.pdf"
+    },
+    "Pag-IBIG": {
+      rule: "Pag-IBIG Fund Circular No. 460 of 15 January 2024, Section C, quoted verbatim in DBM Circular Letter No. 2024-2 of 1 February 2024",
+      effective: "February 2024",
+      verified: false,
+      checked: "The rates and the P10,000 maximum fund salary are quoted word for word in the DBM circular letter, which is an official issuance, so the February 2024 figures are sound. But pagibigfund.gov.ph could not be read on 15 December 2026 (it blocks automated readers), and HDMF circular numbering has since passed 499, so whether a later circular changed them is unknown. Check these against the current circular before you remit.",
+      link: "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Circular-Letter/CIRCULAR-LETTER-NO-2024-2-DATED-FEBRUARY-01-2024.pdf"
+    },
+    "Withholding tax": {
+      rule: "Annex \"E\" of Revenue Regulations No. 11-2018, \"Revised Withholding Tax Table Effective January 1, 2023 and onwards\", under RA 10963 (TRAIN)",
+      effective: "1 January 2023 and onwards",
+      verified: true,
+      checked: "Every cell of the monthly, semi-monthly and weekly tables was checked against the BIR table on 15 December 2026, and each bracket's base tax was re-derived from the bracket below it. No revenue regulation of 2024, 2025 or 2026 revises the table. The daily table is not included in this tool.",
+      link: "https://bir-cdn.bir.gov.ph/local/pdf/Annex%20E%20RR%2011-2018.pdf"
     }
   };
 
@@ -260,7 +295,7 @@
 
   var api = {
     parseMoney: parseMoney, parseRate: parseRate, divRound: divRound, formatPHP: formatPHP,
-    FREQ: FREQ, TABLE_LABELS: TABLE_LABELS, PARAM_FIELDS: PARAM_FIELDS, DEFAULT_PARAM_TEXT: DEFAULT_PARAM_TEXT, parseParams: parseParams,
+    FREQ: FREQ, TABLE_LABELS: TABLE_LABELS, PARAM_FIELDS: PARAM_FIELDS, DEFAULT_PARAM_TEXT: DEFAULT_PARAM_TEXT, SOURCES: SOURCES, parseParams: parseParams,
     sss: sss, philhealth: philhealth, pagibig: pagibig, contributions: contributions,
     share: share, autoBasic: autoBasic, withholding: withholding, computeCutoff: computeCutoff, monthSummary: monthSummary, csv: csv
   };

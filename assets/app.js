@@ -88,12 +88,25 @@
     if (P.parseMoney(inp.value) == null) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid");
   }
 
+  // The issuance a group of figures was read off, shown next to the inputs. A group whose
+  // currency could not be confirmed is flagged here, not just in the README.
+  function sourceNote(key) {
+    var s = P.SOURCES[key];
+    if (!s) return null;
+    var kids = [h("strong", { text: s.verified ? "Source: " : "Not confirmed as current — verify against the current circular. Source: " }),
+      h("span", { text: s.rule + ". Effective " + s.effective + ". " + s.checked + " " })];
+    if (s.link) kids.push(h("a", { href: s.link, rel: "noopener noreferrer", text: "Read the issuance" }));
+    return h("p", { class: "cite" + (s.verified ? "" : " unver") }, kids);
+  }
+
   function buildRates() {
     var box = clear($("rates")), grid, group;
     P.PARAM_FIELDS.forEach(function (f) {
       if (f.group !== group) {
         group = f.group;
         box.appendChild(h("h3", { text: group }));
+        var note = sourceNote(group);
+        if (note) box.appendChild(note);
         grid = box.appendChild(h("div", { class: "rategrid" }));
       }
       grid.appendChild(field(f.label + (f.kind === "rate" ? " %" : " ₱"),
@@ -103,6 +116,8 @@
   function buildWtax() {
     var name = P.FREQ[S.freq].table, heads = ["taxable pay over", "tax on that amount", "percent of the excess"];
     $("wtax-name").textContent = P.TABLE_LABELS[name].toLowerCase() + " pay";
+    var cite = clear($("wtax-cite")), note = sourceNote("Withholding tax");
+    if (note) cite.appendChild(note);
     var tb = clear($("wtax").tBodies[0]);
     S.params.wtax[name].forEach(function (row, r) {
       tb.appendChild(h("tr", null, row.map(function (v, c) {

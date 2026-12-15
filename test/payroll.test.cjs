@@ -55,6 +55,40 @@ test("SSS: salary credit brackets, 10%/5% split, EC step and MPF above the regul
   assert.deepEqual(s("250000"), top);
 });
 
+test("SSS defaults reproduce the rows published in SSS Circular No. 2024-006", () => {
+  // The circular is 61 rows: MSC 5,000 to 35,000 in 500 steps, each MSC appearing once.
+  assert.equal((D.mscMax - D.mscMin) / D.mscStep + 1n, 61n);
+  // [MSC, employee total, employer total incl. EC, grand total, of which MPF] as printed.
+  const row = (comp) => {
+    const s = P.sss(php(comp), D);
+    return [s.msc, s.ee, s.er + s.ec, s.ee + s.er + s.ec, s.mpfEe + s.mpfEr];
+  };
+  assert.deepEqual(row("5000"), [php("5000"), php("250"), php("510"), php("760"), 0n]);
+  assert.deepEqual(row("14500"), [php("14500"), php("725"), php("1460"), php("2185"), 0n]);
+  assert.deepEqual(row("15000"), [php("15000"), php("750"), php("1530"), php("2280"), 0n]);
+  assert.deepEqual(row("20000"), [php("20000"), php("1000"), php("2030"), php("3030"), 0n]);
+  assert.deepEqual(row("20500"), [php("20500"), php("1025"), php("2080"), php("3105"), php("75")]);
+  assert.deepEqual(row("35000"), [php("35000"), php("1750"), php("3530"), php("5280"), php("2250")]);
+});
+
+test("every group of built-in figures names the issuance it was read off", () => {
+  const groups = P.PARAM_FIELDS.map((f) => f.group).filter((g, i, a) => a.indexOf(g) === i).concat(["Withholding tax"]);
+  for (const g of groups) {
+    const src = P.SOURCES[g];
+    assert.ok(src, g + ": no source entry");
+    assert.match(src.rule, /(Circular|Advisory|Regulations)\s+No\./, g + ": rule names no issuance");
+    assert.match(src.effective, /\d{4}/, g + ": no effective year");
+    assert.match(src.link, /^https:\/\//, g + ": no link to the issuance");
+    assert.equal(typeof src.verified, "boolean", g + ": no verification status");
+    assert.ok(src.checked.length > 40, g + ": no record of what was checked");
+  }
+  // Circular 460 itself could not be read, so Pag-IBIG must stay flagged in the UI.
+  assert.equal(P.SOURCES["Pag-IBIG"].verified, false);
+  assert.equal(P.SOURCES.SSS.verified, true);
+  assert.equal(P.SOURCES.PhilHealth.verified, true);
+  assert.equal(P.SOURCES["Withholding tax"].verified, true);
+});
+
 test("PhilHealth: 5% between the floor and ceiling, shared equally, odd centavo to the employer", () => {
   const h = (c) => P.philhealth(php(c), D);
   assert.deepEqual(h("8000"), { base: 1000000n, premium: 50000n, ee: 25000n, er: 25000n });

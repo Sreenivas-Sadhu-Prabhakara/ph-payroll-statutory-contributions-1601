@@ -26,6 +26,9 @@ input[aria-invalid=true] { border-color:var(--bad); outline-color:var(--bad); }
 
 .errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:0 0 14px; }
 .errors ul { margin:0; padding-left:18px; }
+/* provenance of a built-in figure; .unver marks one whose currency is not confirmed */
+.cite { display:block; font-size:.78rem; line-height:1.5; color:var(--ink-3); margin:0 0 12px; }
+.cite.unver { color:var(--warn); }
 .ratebox { border-top:1px solid var(--line); padding:12px 0; }
 .ratebox summary { cursor:pointer; font-weight:600; color:var(--ink-2); }
 .ratebox h3 { font-size:.9rem; margin:16px 0 8px; }

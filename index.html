@@ -42,7 +42,7 @@
     </section>
 
     <div class="wrap">
-      <div class="note">The built-in rates are the SSS schedule in force from January 2025, the PhilHealth 5% premium, the Pag-IBIG ₱10,000 maximum in force from February 2024 and the BIR withholding table effective 1 January 2023. Agencies change these: <strong>check current rules</strong> and edit any figure under <a href="#rates-card">Rates and tables</a> before you rely on a result.</div>
+      <div class="note"><strong>Where the built-in figures come from.</strong> SSS: Circular No. 2024-006, effective January 2025. PhilHealth: Advisory No. 2025-0002, effective January 2025, confirmed still in force by Advisory No. 2026-0042 of 21 July 2026. BIR withholding table: Annex &ldquo;E&rdquo; of Revenue Regulations No. 11-2018, effective 1 January 2023. Each was read off the issuance itself on 15 December 2026. <strong>Pag-IBIG is the exception:</strong> its rates and the ₱10,000 maximum are quoted from DBM Circular Letter No. 2024-2 (February 2024) because the Pag-IBIG site blocks automated reading, so a later HDMF circular may have changed them. Agencies revise all of these: <strong>verify against the current circular</strong> and edit any figure under <a href="#rates-card">Rates and tables</a>, where each figure carries its source, before you rely on a result.</div>
 
       <section class="card block" aria-labelledby="run-h">
         <h2 id="run-h">1. Payroll run</h2>
@@ -137,6 +137,7 @@
         <details class="ratebox">
           <summary>Withholding tax table — <span id="wtax-name"></span></summary>
           <p class="fine">Shown for the pay frequency chosen above. Compensation at or below the first row's "over" amount is not taxed.</p>
+          <div id="wtax-cite"></div>
           <div class="tablewrap">
             <table class="breakdown edit" id="wtax">
               <thead><tr><th>Taxable pay over ₱</th><th>Tax on that amount ₱</th><th>Plus % of the excess</th></tr></thead>
@@ -153,11 +154,11 @@
         <h2>How it works</h2>
         <p><strong>Contributions are monthly.</strong> Each fund is worked out once on the employee's monthly salary, then deducted on the paydays you choose: spread evenly, all on the first, or all on the last.</p>
         <ul>
-          <li><strong>SSS.</strong> The salary is rounded to the nearest ₱500 to get the monthly salary credit (MSC), held between ₱5,000 and ₱35,000. The contribution is 15% of the MSC: 10% from the employer and 5% from the employee. The part of the MSC above ₱20,000 goes to the Mandatory Provident Fund (MPF) at the same rates. The employer also pays the Employees' Compensation (EC) contribution: ₱10, or ₱30 once the MSC reaches ₱15,000.</li>
-          <li><strong>PhilHealth.</strong> 5% of the monthly basic salary, with the salary counted as at least ₱10,000 and at most ₱100,000, shared equally. If the premium has an odd centavo, the employer carries it.</li>
-          <li><strong>Pag-IBIG.</strong> The employee pays 2% (1% if monthly compensation is ₱1,500 or less) and the employer 2%, on compensation up to ₱10,000.</li>
+          <li><strong>SSS.</strong> The salary is rounded to the nearest ₱500 to get the monthly salary credit (MSC), held between ₱5,000 and ₱35,000. The contribution is 15% of the MSC: 10% from the employer and 5% from the employee. The part of the MSC above ₱20,000 goes to the Mandatory Provident Fund (MPF) at the same rates. The employer also pays the Employees' Compensation (EC) contribution: ₱10, or ₱30 once the MSC reaches ₱15,000. <span class="cite">SSS Circular No. 2024-006, effective January 2025 — 61 brackets from MSC ₱5,000 to ₱35,000.</span></li>
+          <li><strong>PhilHealth.</strong> 5% of the monthly basic salary, with the salary counted as at least ₱10,000 and at most ₱100,000, shared equally, so the premium runs ₱500 to ₱5,000 a month. If the premium has an odd centavo, the employer carries it. <span class="cite">PhilHealth Advisory No. 2025-0002, effective January 2025, confirmed by Advisory No. 2026-0042.</span></li>
+          <li><strong>Pag-IBIG.</strong> The employee pays 2% (1% if monthly compensation is ₱1,500 or less) and the employer 2%, on compensation up to ₱10,000 — so at most ₱200 each. <span class="cite unver">Pag-IBIG Circular No. 460, effective February 2024, quoted in DBM Circular Letter No. 2024-2. Not confirmed as still current: verify before you remit.</span></li>
         </ul>
-        <p><strong>Withholding tax is per cutoff.</strong> Taxable pay for the cutoff is basic pay plus overtime and other taxable pay, less the employee contributions deducted on that payday. The tax comes from the BIR withholding table for your pay period: monthly, semi-monthly or weekly. Entries you put under 13th month and other benefits or de minimis are treated as non-taxable.</p>
+        <p><strong>Withholding tax is per cutoff.</strong> Taxable pay for the cutoff is basic pay plus overtime and other taxable pay, less the employee contributions deducted on that payday. The tax comes from the BIR withholding table for your pay period: monthly, semi-monthly or weekly (Annex &ldquo;E&rdquo; of Revenue Regulations No. 11-2018, effective 1 January 2023). Entries you put under 13th month and other benefits or de minimis are treated as non-taxable.</p>
         <p><strong>Minimum wage earners.</strong> Tick the box and the employee's basic pay and overtime, holiday, night-differential and hazard pay are exempt. Only what you enter under other taxable pay, such as a commission, is taxed.</p>
 
         <h2>Worked example</h2>
@@ -179,17 +180,17 @@
 
         <h2>The rules behind it</h2>
         <ul>
-          <li>Republic Act No. 11199 (Social Security Act of 2018) and the SSS contribution schedule in force from January 2025.</li>
-          <li>Republic Act No. 11223 (Universal Health Care Act) for the PhilHealth premium rate, floor and ceiling.</li>
-          <li>Republic Act No. 9679 (Home Development Mutual Fund Law of 2009) for Pag-IBIG contributions.</li>
-          <li>Republic Act No. 10963 (TRAIN Law) and Revenue Regulations No. 11-2018 for the withholding tax table effective 1 January 2023.</li>
+          <li>Republic Act No. 11199 (Social Security Act of 2018) and <strong>SSS Circular No. 2024-006</strong> of 19 December 2024, the schedule of contributions effective January 2025.</li>
+          <li>Republic Act No. 11223 (Universal Health Care Act) and <strong>PhilHealth Advisory No. 2025-0002</strong> for the premium rate, floor and ceiling, confirmed by <strong>Advisory No. 2026-0042</strong> of 21 July 2026.</li>
+          <li>Republic Act No. 9679 (Home Development Mutual Fund Law of 2009) and <strong>Pag-IBIG Fund Circular No. 460</strong> of 15 January 2024, Section C, effective February 2024 — read from DBM Circular Letter No. 2024-2, which quotes it, and <strong>not confirmed as still current</strong>.</li>
+          <li>Republic Act No. 10963 (TRAIN Law) and Annex &ldquo;E&rdquo; of <strong>Revenue Regulations No. 11-2018</strong> for the withholding tax table effective 1 January 2023.</li>
           <li>BIR Form No. 1601-C, the Monthly Remittance Return of Income Taxes Withheld on Compensation.</li>
         </ul>
 
         <details class="assumptions">
           <summary>What this tool does not do</summary>
           <p>It uses one monthly salary figure as the basis for all three funds. If an employee's actual monthly compensation (with regular overtime or allowances) falls in a different SSS bracket, enter that figure as the monthly salary.</p>
-          <p>It does not do the year-end annualised tax computation, track the ₱90,000 ceiling on 13th month pay and other benefits, check de minimis limits, or decide who is a minimum wage earner. You enter the non-taxable amounts; the tool takes your word for them.</p>
+          <p>It does not do the year-end annualised tax computation, track the ₱90,000 ceiling on 13th month pay and other benefits, check de minimis limits, or decide who is a minimum wage earner. You enter the non-taxable amounts; the tool takes your word for them. Revenue Regulations No. 29-2025 raised several de minimis ceilings; this tool holds none of them, so check your own figures against it.</p>
           <p>It covers private-sector employees only. It does not handle household workers, self-employed or voluntary members, overseas workers, GSIS, union dues, loans, or optional higher Pag-IBIG savings.</p>
           <p>The "not subject to withholding" line is the taxable pay of non-minimum-wage employees on whom the table withheld nothing all month. Confirm it against each employee's expected pay for the year.</p>
           <p>It does not file anything, track deadlines, or compute penalties. Daily-paid payroll has its own BIR table, which is not included.</p>
