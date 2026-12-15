@@ -95,7 +95,7 @@
       rule: "SSS Circular No. 2024-006, \"Schedule of SSS Contributions Effective January 2025\" for business employers and employees, signed 19 December 2024 under RA 11199 and Social Security Commission Resolution No. 560-s.2024",
       effective: "January 2025",
       verified: true,
-      checked: "Read off the circular published on sss.gov.ph on 15 December 2026, and still the only schedule listed there: the 15% rate, the P5,000-P35,000 salary credit, the P20,000 regular-SS ceiling and the P10/P30 EC step all come from it. No 2025 or 2026 circular replaces it.",
+      checked: "Read off the circular published on sss.gov.ph on 15 December 2026, and still the schedule SSS publishes for business employers and employees: the 15% rate, the P5,000-P35,000 salary credit, the P20,000 regular-SS ceiling and the P10/P30 EC step all come from it. No 2025 or 2026 circular replaces it.",
       link: "https://www.sss.gov.ph/sss-contribution-table/"
     },
     PhilHealth: {

@@ -37,7 +37,7 @@ a second check on a payslip or a 1601-C figure.
 
 | Rule and issuance | Effective | What the tool takes from it (built-in default) | Checked |
 |---|---|---|---|
-| Republic Act No. 11199 (Social Security Act of 2018) and **SSS Circular No. 2024-006** of 19 December 2024, under Social Security Commission Resolution No. 560-s.2024 ([table](https://www.sss.gov.ph/sss-contribution-table/)) | January 2025 | 15% of the monthly salary credit (10% employer, 5% employee); MSC from ₱5,000 to ₱35,000 in ₱500 steps, which is 61 brackets; MSC above ₱20,000 goes to the Mandatory Provident Fund; employer EC of ₱10, or ₱30 from an MSC of ₱15,000 | Read off the circular 15 Dec 2026; still the only schedule SSS publishes, no 2025 or 2026 circular replaces it |
+| Republic Act No. 11199 (Social Security Act of 2018) and **SSS Circular No. 2024-006** of 19 December 2024, under Social Security Commission Resolution No. 560-s.2024 ([table](https://www.sss.gov.ph/sss-contribution-table/)) | January 2025 | 15% of the monthly salary credit (10% employer, 5% employee); MSC from ₱5,000 to ₱35,000 in ₱500 steps, which is 61 brackets; MSC above ₱20,000 goes to the Mandatory Provident Fund; employer EC of ₱10, or ₱30 from an MSC of ₱15,000 | Read off the circular 15 Dec 2026; still the schedule SSS publishes for business employers and employees, and no 2025 or 2026 circular replaces it |
 | Republic Act No. 11223 (Universal Health Care Act) and **PhilHealth Advisory No. 2025-0002** ([PDF](https://www.philhealth.gov.ph/advisories/2025/PA2025-0002.pdf)), confirmed by **Advisory No. 2026-0042** of 21 July 2026 ([PDF](https://www.philhealth.gov.ph/advisories/2026/PA2026-0042.pdf)) | January 2025, carried into 2026 | Premium of 5.0% of monthly basic salary, floor ₱10,000 (premium ₱500) and ceiling ₱100,000 (premium ₱5,000), shared equally | Both advisories read 15 Dec 2026; no CY2026 premium advisory was issued. PhilHealth's own employers page still serves a 2019/2020 table at 3.00% — that one is stale |
 | Republic Act No. 9679 (Home Development Mutual Fund Law of 2009) and **Pag-IBIG Fund Circular No. 460** of 15 January 2024, Section C — **currency not confirmed** | February 2024 | Employee 2% (1% at ₱1,500 a month or less), employer 2%, on a fund salary capped at ₱10,000, so at most ₱200 each | Quoted verbatim in [DBM Circular Letter No. 2024-2](https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Circular-Letter/CIRCULAR-LETTER-NO-2024-2-DATED-FEBRUARY-01-2024.pdf) of 1 Feb 2024. pagibigfund.gov.ph blocks automated readers, so Circular 460 itself could not be read and a later HDMF circular may have changed this. **Flagged as unverified in the tool.** |
 | Republic Act No. 10963 (TRAIN Law) and Annex "E" of **Revenue Regulations No. 11-2018** ([PDF](https://bir-cdn.bir.gov.ph/local/pdf/Annex%20E%20RR%2011-2018.pdf)) | 1 January 2023 and onwards | Withholding tax table for monthly, semi-monthly and weekly pay; exemption of minimum wage earners | Every cell checked against the BIR table 15 Dec 2026 and each bracket re-derived from the one below; no 2024-2026 revenue regulation revises it. The daily table is not included |
@@ -104,7 +104,9 @@ What it does **not** do, and the calls made while building it:
   extra centavo.
 - **Weekly pay.** Automatic weekly basic pay is monthly salary × 12 ÷ 52; type the actual pay
   to override. The BIR daily table is not included.
-- **Not covered:** household workers, self-employed and voluntary members, overseas workers,
+- **Not covered:** household workers (a kasambahay is on SSS Circular No. 2024-007, not 2024-006:
+  the salary credit starts at ₱1,000 and the household employer pays the whole contribution below
+  ₱5,000 a month), self-employed and voluntary members, overseas workers,
   GSIS, union dues, loans, optional higher Pag-IBIG savings, filing, deadlines and penalties.
 
 This is a working aid, not tax or legal advice. Confirm with the current SSS, PhilHealth,
